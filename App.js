@@ -21,6 +21,9 @@ import Filters from "./screens/Filters";
 import ProductDetail from "./screens/ProductDetail";
 import Cart from "./screens/Cart";
 import Favourite from "./screens/Favourite";
+import OrderAccepted from "./screens/OrderAccepted";
+import Account from "./screens/Account";
+import ErrorScreen from "./screens/Error";
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -29,14 +32,13 @@ const Tab = createBottomTabNavigator();
 function MainTabs() {
   return (
     <Tab.Navigator
-      initialRouteName="Shop" // Đặt Shop làm trang mặc định khi vào MainTabs
+      initialRouteName="Shop"
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarActiveTintColor: "#53B175",
         tabBarInactiveTintColor: "#181725",
         tabBarStyle: { height: 70, paddingBottom: 10 },
         tabBarIcon: ({ color, size }) => {
-          // Chỉ định nghĩa icon cho 5 nút hiển thị chính
           if (route.name === "Shop") return <Entypo name="shop" size={size} color={color} />;
           if (route.name === "ExploreTab") return <MaterialCommunityIcons name="text-search" size={size} color={color} />;
           if (route.name === "Cart") return <Feather name="shopping-cart" size={size} color={color} />;
@@ -45,20 +47,25 @@ function MainTabs() {
         },
       })}
     >
-      <Tab.Screen name="Shop" component={Home} />
+      {/* Đảm bảo component Home đã được import ở dòng 16: import Home from "./screens/Home"; */}
+      <Tab.Screen name="Shop" component={Home} /> 
+      
       <Tab.Screen name="ExploreTab" component={Explore} options={{ title: "Explore" }} />
       <Tab.Screen name="Cart" component={Cart} />
+      
       <Tab.Screen 
         name="Search" 
         component={Search} 
         options={{ 
           tabBarItemStyle: { display: 'none' },
-          tabBarButton: () => null, // Ẩn nút để không tạo khoảng trống
+          tabBarButton: () => null,
         }} 
       />
 
       <Tab.Screen name="Favourite" component={Favourite} />
-      <Tab.Screen name="Account" component={Home} /> 
+      
+      {/* Nếu bạn có màn hình Account riêng thì thay Home bằng Account */}
+      <Tab.Screen name="Account" component={Account} /> 
     </Tab.Navigator>
   );
 }
@@ -79,6 +86,10 @@ export default function App() {
         <Stack.Screen name="Location" component={Location} />
         <Stack.Screen name="Login" component={Login} />
         <Stack.Screen name="SignUp" component={SignUp} />
+        <Stack.Screen name="OrderAccepted" component={OrderAccepted} />
+        <Tab.Screen name="Account" component={Account} />
+        <Stack.Screen name="ErrorModal" component={ErrorScreen} />
+    
 
         {/* Luồng chính: Vào thẳng MainTabs (Mặc định hiện trang Shop/Home) */}
         <Stack.Screen name="Main" component={MainTabs} />

@@ -16,7 +16,6 @@ import { Ionicons, Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 const { width } = Dimensions.get('window');
 
 export default function Home({ navigation }) {
-  // Home.js
 const ProductCard = ({ name, unit, price, image }) => (
   <View style={styles.card}> {/* Đổi cái bọc ngoài thành View để tránh xung đột */}
     <View style={styles.imageContainer}>
